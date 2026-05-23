@@ -4,7 +4,7 @@ A comprehensive machine learning project analyzing the UCI Heart Disease dataset
 
 ## Project Overview
 
-This project explores the relationship between various health indicators and heart disease using machine learning techniques. The analysis includes exploratory data analysis (EDA), feature selection, model development, and hyperparameter optimization.
+This project explores the relationship between various health indicators and heart disease using machine learning techniques. The analysis includes exploratory data analysis (EDA), feature selection, model development, and hyperparameter optimisation.
 
 ## Dataset
 
@@ -42,7 +42,9 @@ PredictingHeartDisease/
 ## Key Findings
 
 ### Dataset Characteristics
-- **94% of patients** have some degree of heart disease
+- **Average Age:** 54 years
+- **Missing Data:** Features `ca` and `thal` are not recorded for all 303 patients
+- **Data Quality Issue:** Fasting Blood Pressure (`trestbps`) and Cholestorol (`chol`) has many '0' values, likely representing missing data
 - **Gender imbalance**: 68% male, 32% female patients
 - **High-risk demographic**: Males over 50 represent a significant portion of cases
 
@@ -71,7 +73,7 @@ PredictingHeartDisease/
 ## Methodology
 
 ### 1. Exploratory Data Analysis
-- Distribution analysis of target variable
+- Distribution analysis of Heart Disease severity
 - Demographic analysis (age, sex)
 - Feature correlation analysis
 - Missing value identification
@@ -82,7 +84,7 @@ PredictingHeartDisease/
 - Min-Max scaling for kNN algorithm
 
 ### 3. Model Development
-- Individual feature evaluation
+- Individual feature evaluation with simple kNN models
 - Multi-feature kNN model
 - Hyperparameter optimization using GridSearchCV
 
@@ -91,7 +93,41 @@ PredictingHeartDisease/
 - Confusion matrix analysis
 - Precision, recall, and F1-score metrics
 
-## Requirements
+## Results Summary
+
+### Confusion Matrix (Optimised Model)
+```
+                Predicted
+              No Disease  Disease
+Actual No        33         6      (85% recall)
+       Disease    8        29      (78% recall)
+```
+
+### Performance Metrics
+- **Accuracy**: 81.58%
+- **Precision**: 0.82 (weighted average)
+- **Recall**: 0.82 (weighted average)
+- **F1-Score**: 0.82
+
+## Key Insights
+
+1. **Feature Selection Impact**: Selecting features with R² > 0.1 reduced complexity while maintaining predictive power
+2. **Hyperparameter Tuning**: GridSearchCV improved cross-validation accuracy by 2.61% over default parameters
+3. **Distance Weighting**: Distance-weighted voting proved more effective than uniform weighting
+4. **Optimal k Value**: k=11 provided better generalization than smaller values
+
+## Limitations
+
+- Small dataset (303 samples) limits model complexity
+- Class imbalance (94% with disease) affects evaluation
+- Gender imbalance may affect generalization to female patients
+- False negatives (8 cases) have clinical implications
+
+## Acknowledgments
+
+- UCI Machine Learning Repository for providing the Heart Disease dataset
+
+## Requirements For Use
 
 ### Python Version
 - Python 3.8 or higher
@@ -140,39 +176,4 @@ jupyter notebook heart_disease_analysis.ipynb
    - Model Development
    - Model Evaluation
    - Conclusions
-
-## Results Summary
-
-### Confusion Matrix (Optimized Model)
-```
-                Predicted
-              No Disease  Disease
-Actual No        33         6      (85% recall)
-       Disease    8        29      (78% recall)
-```
-
-### Performance Metrics
-- **Accuracy**: 81.58%
-- **Precision**: 0.82 (weighted average)
-- **Recall**: 0.82 (weighted average)
-- **F1-Score**: 0.82
-
-## Key Insights
-
-1. **Feature Selection Impact**: Selecting features with R² > 0.1 reduced complexity while maintaining predictive power
-2. **Hyperparameter Tuning**: GridSearchCV improved cross-validation accuracy by 2.61% over default parameters
-3. **Distance Weighting**: Distance-weighted voting proved more effective than uniform weighting
-4. **Optimal k Value**: k=11 provided better generalization than smaller values
-
-## Limitations
-
-- Small dataset (303 samples) limits model complexity
-- Class imbalance (94% with disease) affects evaluation
-- Gender imbalance may affect generalization to female patients
-- False negatives (8 cases) have clinical implications
-
-## Acknowledgments
-
-- UCI Machine Learning Repository for providing the Heart Disease dataset
-- Original dataset creators: Hungarian Institute of Cardiology, University Hospital Zurich, University Hospital Basel, V.A. Medical Center Long Beach
 ---
